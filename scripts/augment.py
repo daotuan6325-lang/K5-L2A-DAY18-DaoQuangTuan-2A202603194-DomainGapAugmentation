@@ -24,6 +24,7 @@ OFFLINE = {
     "paste_car": (0, 8),      # dán thêm 1..N ô tô cắt từ simulator vào mỗi bản sao
     "paste_person": (0, 4),   # dán thêm 0..N người
     "style_mix": (0, 1),      # [sửa thêm] tỉ lệ trộn ảnh đổi phong cách với ảnh gốc; bỏ khóa = 1 (như bản gốc)
+    "motion_blur": (0, 15),   # [sửa thêm] độ dài vệt nhòe chuyển động lớn nhất (pixel), hướng ngẫu nhiên
 }
 STYLES = ("hist", "fda")
 
@@ -55,6 +56,26 @@ def fda(source, target, beta=0.01):
     return np.clip(np.real(np.fft.ifft2(mixed, axes=(0, 1))), 0, 255).astype(np.uint8)
 
 
+def motion_blur(image, length, angle):
+    """[sửa thêm] Nhòe chuyển động: trung bình ảnh dịch dọc một đoạn thẳng dài `length` pixel theo `angle` độ.
+
+    Mô phỏng ảnh dashcam thật bị nhòe khi xe chạy hoặc rung. Không dịch chuyển vật thể nên box giữ nguyên.
+    """
+    if length < 2:
+        return image
+    pixels = np.asarray(image, dtype=np.float32)
+    pad = int(math.ceil(length / 2))
+    padded = np.pad(pixels, ((pad, pad), (pad, pad), (0, 0)), mode="edge")
+    height, width = pixels.shape[:2]
+    radians = math.radians(angle)
+    total = np.zeros_like(pixels)
+    steps = np.linspace(-(length - 1) / 2, (length - 1) / 2, int(round(length)))
+    for step in steps:
+        dx, dy = round(step * math.cos(radians)), round(step * math.sin(radians))
+        total += padded[pad + dy:pad + dy + height, pad + dx:pad + dx + width]
+    return Image.fromarray(np.clip(total / len(steps), 0, 255).astype(np.uint8))
+
+
 def transform(image, options, rng):
     jitter = lambda key: 1 + rng.uniform(-options.get(key, 0), options.get(key, 0))
     image = ImageEnhance.Brightness(image).enhance(jitter("brightness"))
@@ -67,6 +88,8 @@ def transform(image, options, rng):
         image = image.point([round(255 * (v / 255) ** gamma) for v in range(256)] * 3)
     if options.get("blur"):
         image = image.filter(ImageFilter.GaussianBlur(rng.uniform(0, options["blur"])))
+    if options.get("motion_blur"):  # chỉ rút số ngẫu nhiên khi bật, để cấu hình cũ cho đúng ảnh như trước
+        image = motion_blur(image, rng.uniform(0, options["motion_blur"]), rng.uniform(0, 180))
     if options.get("noise"):
         noise = np.random.default_rng(rng.getrandbits(32)).normal(0, rng.uniform(0, options["noise"]),
                                                                   (image.height, image.width, 3))
