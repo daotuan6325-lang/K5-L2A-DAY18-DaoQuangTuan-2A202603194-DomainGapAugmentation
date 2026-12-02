@@ -1,0 +1,79 @@
+{
+  "name": "thu2",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Giống thu1 nhưng giảm synth xuống 100 ảnh để xem tỉ lệ thật:synth cân bằng hơn có tốt hơn không.",
+    "real": 1,
+    "synth": {
+      "count": 100
+    },
+    "augment": {},
+    "offline": {},
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 100,
+    "augmented": 0
+  },
+  "device": "0",
+  "train_seconds": 83,
+  "labels": "29187467b0cb",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 27,
+        "tp": 6,
+        "fp": 10,
+        "ap50": 29.7,
+        "recall": 22.2,
+        "precision": 37.5
+      },
+      "car": {
+        "support": 112,
+        "tp": 70,
+        "fp": 22,
+        "ap50": 67.4,
+        "recall": 62.5,
+        "precision": 76.1
+      },
+      "all": {
+        "support": 139,
+        "tp": 76,
+        "fp": 32,
+        "ap50": 48.6,
+        "recall": 54.7,
+        "precision": 70.4
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 0,
+        "ap50": 99.9,
+        "recall": 96.2,
+        "precision": 100.0
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 97.9,
+        "precision": 100.0
+      }
+    }
+  }
+}

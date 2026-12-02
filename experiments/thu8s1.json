@@ -1,0 +1,25 @@
+{
+  "note": "Cấu hình giống hệt thu8 nhưng chạy seed 1 (đổi cả nhóm 100 ảnh synth) để xem mức cải thiện của thu8 có ổn định không.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "real",
+    "paste_car": 4,
+    "paste_person": 2
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
