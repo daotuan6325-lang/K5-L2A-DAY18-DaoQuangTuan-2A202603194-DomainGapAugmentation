@@ -1,0 +1,20 @@
+{
+  "note": "Từ thu5 thêm augmentation đơn giản về màu (hsv), dịch và thu phóng để model chịu được khác biệt ánh sáng và cỡ vật.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

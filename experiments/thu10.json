@@ -1,0 +1,25 @@
+{
+  "note": "Từ thu9 chỉ thêm style_mix 0.5 (sửa trong augment.py) để giảm nhiễu hạt của hist, xem ảnh sạch hơn có giúp AP50 thật.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "hist",
+    "style_mix": 0.5
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

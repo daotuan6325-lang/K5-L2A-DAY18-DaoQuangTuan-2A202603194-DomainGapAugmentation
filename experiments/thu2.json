@@ -1,0 +1,12 @@
+{
+  "note": "Giống thu1 nhưng giảm synth xuống 100 ảnh để xem tỉ lệ thật:synth cân bằng hơn có tốt hơn không.",
+  "real": 1,
+  "synth": {
+    "count": 100
+  },
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

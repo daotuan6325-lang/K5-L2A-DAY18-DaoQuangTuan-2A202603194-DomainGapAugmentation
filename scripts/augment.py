@@ -23,6 +23,7 @@ OFFLINE = {
     "jpeg": (0, 90),          # giảm chất lượng JPEG tối đa từ 95
     "paste_car": (0, 8),      # dán thêm 1..N ô tô cắt từ simulator vào mỗi bản sao
     "paste_person": (0, 4),   # dán thêm 0..N người
+    "style_mix": (0, 1),      # [sửa thêm] tỉ lệ trộn ảnh đổi phong cách với ảnh gốc; bỏ khóa = 1 (như bản gốc)
 }
 STYLES = ("hist", "fda")
 
@@ -145,7 +146,9 @@ def build_copies(files, root, output, options, seed):
             if style:
                 reference = Image.open(rng.choice(references)).convert("RGB").resize(image.size)
                 method = histogram_match if style == "hist" else fda
-                image = Image.fromarray(method(np.asarray(image), np.asarray(reference)))
+                styled = Image.fromarray(method(np.asarray(image), np.asarray(reference)))
+                # Trộn với ảnh gốc để giảm nhiễu hạt (hist) và quầng mờ (fda) trên vùng màu phẳng của simulator.
+                image = Image.blend(image, styled, options.get("style_mix", 1))
             if options.get("paste_car") or options.get("paste_person"):
                 image, boxes = paste_objects(image, boxes, bank, options, rng)
             image = transform(image, options, rng)
