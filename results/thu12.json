@@ -1,0 +1,91 @@
+{
+  "name": "thu12",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ thu8 bỏ lọc night (lấy cả synth đêm) để kiểm riêng vì sao thu5 lọc ban ngày lại làm AP50 thật giảm.",
+    "real": 3,
+    "synth": {
+      "count": 100
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "hsv_h": 0.015,
+      "hsv_s": 0.5,
+      "hsv_v": 0.4,
+      "translate": 0.1,
+      "scale": 0.5
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "real",
+      "paste_car": 4,
+      "paste_person": 2
+    },
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 100,
+    "augmented": 30
+  },
+  "device": "0",
+  "train_seconds": 111,
+  "labels": "29187467b0cb",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 27,
+        "tp": 14,
+        "fp": 11,
+        "ap50": 47.5,
+        "recall": 51.9,
+        "precision": 56.0
+      },
+      "car": {
+        "support": 112,
+        "tp": 70,
+        "fp": 24,
+        "ap50": 71.8,
+        "recall": 62.5,
+        "precision": 74.5
+      },
+      "all": {
+        "support": 139,
+        "tp": 84,
+        "fp": 35,
+        "ap50": 59.6,
+        "recall": 60.4,
+        "precision": 70.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 26,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 96.3
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 48,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 98.0
+      }
+    }
+  }
+}
