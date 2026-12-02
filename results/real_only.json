@@ -20,31 +20,31 @@
     "augmented": 0
   },
   "device": "0",
-  "train_seconds": 136,
-  "labels": "29187467b0cb",
+  "train_seconds": 131,
+  "labels": "1b6e716ea5d6",
   "metrics": {
     "test_real": {
       "person": {
         "support": 27,
-        "tp": 7,
+        "tp": 6,
         "fp": 10,
-        "ap50": 15.2,
-        "recall": 25.9,
-        "precision": 41.2
+        "ap50": 18.1,
+        "recall": 22.2,
+        "precision": 37.5
       },
       "car": {
         "support": 112,
-        "tp": 63,
+        "tp": 64,
         "fp": 20,
-        "ap50": 61.2,
-        "recall": 56.2,
-        "precision": 75.9
+        "ap50": 65.8,
+        "recall": 57.1,
+        "precision": 76.2
       },
       "all": {
         "support": 139,
         "tp": 70,
         "fp": 30,
-        "ap50": 38.2,
+        "ap50": 42.0,
         "recall": 50.4,
         "precision": 70.0
       }
@@ -52,27 +52,27 @@
     "test_synth": {
       "person": {
         "support": 26,
-        "tp": 8,
-        "fp": 2,
-        "ap50": 59.9,
-        "recall": 30.8,
-        "precision": 80.0
+        "tp": 7,
+        "fp": 1,
+        "ap50": 60.5,
+        "recall": 26.9,
+        "precision": 87.5
       },
       "car": {
         "support": 22,
         "tp": 21,
-        "fp": 5,
+        "fp": 3,
         "ap50": 95.5,
         "recall": 95.5,
-        "precision": 80.8
+        "precision": 87.5
       },
       "all": {
         "support": 48,
-        "tp": 29,
-        "fp": 7,
-        "ap50": 77.7,
-        "recall": 60.4,
-        "precision": 80.6
+        "tp": 28,
+        "fp": 4,
+        "ap50": 78.0,
+        "recall": 58.3,
+        "precision": 87.5
       }
     }
   }
