@@ -1,0 +1,26 @@
+{
+  "note": "Từ thu8 loại 21 ảnh synth có nhãn sai (nắp capo xe gắn camera, box dải mỏng của xe khuất sau xe buýt) chọn bằng mắt.",
+  "real": 3,
+  "synth": {
+    "count": 100,
+    "night": 0,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "translate": 0.1,
+    "scale": 0.5
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "real",
+    "paste_car": 4,
+    "paste_person": 2
+  },
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
